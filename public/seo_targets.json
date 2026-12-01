@@ -358,7 +358,7 @@
       "seed": "aws s3 egress"
     },
     {
-      "query": "gcp egress costs",
+      "query": "gcp egress pricing",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "gcp egress"
@@ -412,8 +412,14 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "azure egress cost calculator",
+      "query": "gcp egress cost calculator",
       "score": 1000,
+      "source": "google_us_autocomplete",
+      "seed": "gcp egress"
+    },
+    {
+      "query": "azure egress cost calculator",
+      "score": 900,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
     },
@@ -431,9 +437,15 @@
     },
     {
       "query": "backblaze b2 vs google drive",
-      "score": 700,
+      "score": 650,
       "source": "google_us_autocomplete",
       "seed": "backblaze b2 vs"
+    },
+    {
+      "query": "hetzner storage box pricing",
+      "score": 602,
+      "source": "google_us_autocomplete",
+      "seed": "hetzner storage"
     },
     {
       "query": "cloud egress meaning",
@@ -448,7 +460,7 @@
       "seed": "aws s3 egress"
     },
     {
-      "query": "gcp egress cost calculator",
+      "query": "gcp egress",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "gcp egress"
@@ -470,18 +482,6 @@
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
-    },
-    {
-      "query": "wasabi vs backblaze",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "wasabi vs"
-    },
-    {
-      "query": "backblaze b2 vs computer backup",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "backblaze b2 vs"
     }
   ]
 }
