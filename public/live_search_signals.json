@@ -1,7 +1,7 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-02 01:42 UTC",
+  "updated_at_utc": "2026-12-02 03:26 UTC",
   "iso_week": "2026-W49",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
@@ -60,7 +60,7 @@
       "seed": "gcp egress"
     },
     {
-      "query": "azure egress costs",
+      "query": "azure egress cost",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
