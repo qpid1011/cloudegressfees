@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CDN Bandwidth &amp; Edge Object Storage Egress Pricing (2026 Live)</title>
   <meta name="description" content="Compare live CDN bandwidth and edge object storage pricing across Cloudflare R2, Fastly, Bunny.net ($0.01/GB), Gcore, DigitalOcean Spaces, and AWS S3." />
+  <link rel="icon" href="/favicon.ico" />
   <link rel="canonical" href="https://cloudegressfees.com/cdn-bandwidth-pricing/" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HE84C7N8Y8"></script>
   <script>
@@ -33,7 +34,7 @@
       "name": "CDN Bandwidth & Edge Object Storage Egress Pricing",
       "description": "Compare live CDN bandwidth and edge object storage pricing across Cloudflare R2, Fastly, Bunny.net ($0.01/GB), Gcore, DigitalOcean Spaces, and AWS S3.",
       "url": "https://cloudegressfees.com/cdn-bandwidth-pricing/",
-      "dateModified": "2026-12-01T03:04:40Z",
+      "dateModified": "2026-12-02T01:39:54Z",
       "temporalCoverage": "2026-11-16/2026-12-01",
       "distribution": {
         "@type": "DataDownload",
@@ -43,7 +44,12 @@
       "keywords": [
         "CDN Bandwidth & Edge Object Storage Egress Pricing",
         "cloud egress fees",
-        "cdn bandwidth pricing"
+        "cdn bandwidth pricing",
+        "cloudflare r2 vs aws s3",
+        "backblaze b2 vs cloudflare r2",
+        "cloudflare r2 vs backblaze b2",
+        "cloudflare r2 vs s3",
+        "cdn pricing cloudflare"
       ]
     },
     {
@@ -141,7 +147,7 @@
         </tbody></table></div>
     <section class="faq-section"><h2>Objective Retention, Ratio &amp; Engineering Caveats</h2><ul class="caveat-list"><li>Zero-Egress Edge Storage (Cloudflare R2, Fastly, Tigris): $0.00/GB outbound transfer with global edge caching for static assets and model shards.</li><li>Pay-Per-GB Volume CDNs (Bunny.net &amp; Gcore): Flat ~$0.01/GB NA/EU delivery (~89% below AWS S3 direct origin egress) with predictable regional volume tiers.</li></ul></section>
     <section class="faq-section"><h2>FinOps Engineering FAQ</h2><div class="faq-item"><strong>How do Bunny.net, Fastly, and Cloudflare R2 compare on 50 TB/mo bandwidth?</strong><p>At 20 TB stored + 50 TB/mo transfer, Cloudflare R2 and Fastly Object Storage cost $3,600/yr ($0 egress), while Bunny.net costs $8,400/yr ($0.01/GB NA/EU CDN)—all drastically below $59,412/yr on AWS S3.</p></div></section>
-    <section class="seo-hub-panel"><h2>Explore Related Cloud Egress Benchmarks</h2><div class="hub-grid"><a class="hub-card" href="/"><span class="live-pill">MASTER INDEX · 18 CLOUDS</span><div class="hub-card-title">All 18 Cloud Egress Providers →</div><div class="hub-card-desc">Return to the full 18-provider interactive S3 &amp; CDN bandwidth escape calculator.</div></a><a class="hub-card" href="/zero-egress-cloud-storage/"><span class="badge badge-low">ZERO EGRESS · $0/GB</span><div class="hub-card-title">Zero Egress Cloud Storage →</div><div class="hub-card-desc">Compare all 6 $0.00/GB outbound bandwidth S3 providers against AWS S3 with retention &amp; ratio rules.</div></a><a class="hub-card" href="/data-egress-costs/"><span class="badge badge-low">ALL 18 CLOUDS · $/GB</span><div class="hub-card-title">Data Egress Costs Index →</div><div class="hub-card-desc">Full 18-provider outbound $/GB rate table &amp; 50 TB/mo bandwidth bill across AWS, GCP, Azure &amp; S3 alternatives.</div></a><a class="hub-card" href="/cloudflare-r2-vs-aws-s3/"><span class="badge badge-low">R2 VS S3 · HEAD-TO-HEAD</span><div class="hub-card-title">Cloudflare R2 vs AWS S3 →</div><div class="hub-card-desc">Side-by-side storage ($0.015 vs $0.023/GB), $0 egress vs $0.09/GB, and Class A/B ops calculator.</div></a><a class="hub-card" href="/wasabi-vs-backblaze-b2/"><span class="badge badge-low">90-DAY &amp; 3× MULTIPLIER</span><div class="hub-card-title">Wasabi vs Backblaze B2 →</div><div class="hub-card-desc">Model Wasabi&#x27;s 90-day retention &amp; 1:1 fair-use rule against Backblaze B2&#x27;s 3x free egress cap &amp; Storj.</div></a><a class="hub-card" href="/eu-sovereign-s3-storage/"><span class="badge badge-low">EU SOVEREIGN · GDPR</span><div class="hub-card-title">EU Sovereign GDPR S3 →</div><div class="hub-card-desc">Compare GDPR/Schrems-II European S3 clouds (Impossible Cloud, Hetzner, OVHcloud, Scaleway) &amp; zero-egress peers.</div></a><a class="hub-card" href="/aws-vs-gcp-vs-azure-egress/"><span class="badge badge-low">BIG-3 HYPERSCALERS</span><div class="hub-card-title">AWS vs GCP vs Azure Egress →</div><div class="hub-card-desc">Compare AWS S3 ($0.09/GB), GCP ($0.12/GB), and Azure ($0.087/GB) bandwidth bills against R2 &amp; B2.</div></a></div></section>
+    <section class="seo-hub-panel"><h2>Explore Related Cloud Egress Benchmarks</h2><div class="hub-grid"><a class="hub-card" href="/"><span class="live-pill">MASTER INDEX · 18 CLOUDS</span><div class="hub-card-title">All 18 Cloud Egress Providers →</div><div class="hub-card-desc">Return to the full 18-provider interactive S3 &amp; CDN bandwidth escape calculator.</div></a><a class="hub-card" href="/zero-egress-cloud-storage/"><span class="badge badge-low">ZERO EGRESS · $0/GB</span><div class="hub-card-title">Zero Egress Cloud Storage →</div><div class="hub-card-desc">Compare all 6 $0.00/GB outbound bandwidth S3 providers against AWS S3 with retention &amp; ratio rules.</div></a><a class="hub-card" href="/data-egress-costs/"><span class="badge badge-low">ALL 18 CLOUDS · $/GB</span><div class="hub-card-title">Data Egress Costs Index →</div><div class="hub-card-desc">Full 18-provider outbound $/GB rate table &amp; 50 TB/mo bandwidth bill across AWS, GCP, Azure &amp; S3 alternatives.</div></a><a class="hub-card" href="/cloudflare-r2-vs-aws-s3/"><span class="badge badge-low">R2 VS S3 · HEAD-TO-HEAD</span><div class="hub-card-title">Cloudflare R2 vs AWS S3 →</div><div class="hub-card-desc">Side-by-side storage ($0.015 vs $0.023/GB), $0 egress vs $0.09/GB, and Class A/B ops calculator.</div></a><a class="hub-card" href="/wasabi-vs-backblaze-b2/"><span class="badge badge-low">90-DAY &amp; 3× MULTIPLIER</span><div class="hub-card-title">Wasabi vs Backblaze B2 →</div><div class="hub-card-desc">Model Wasabi&#x27;s 90-day retention &amp; 1:1 fair-use rule against Backblaze B2&#x27;s 3x free egress cap &amp; Storj.</div></a><a class="hub-card" href="/eu-sovereign-s3-storage/"><span class="badge badge-low">EU SOVEREIGN · GDPR</span><div class="hub-card-title">EU Sovereign GDPR S3 →</div><div class="hub-card-desc">Compare GDPR/Schrems-II European S3 clouds (Impossible Cloud, Hetzner, OVHcloud, Scaleway) &amp; zero-egress peers.</div></a><a class="hub-card" href="/aws-vs-gcp-vs-azure-egress/"><span class="badge badge-low">BIG-3 HYPERSCALERS</span><div class="hub-card-title">AWS vs GCP vs Azure Egress →</div><div class="hub-card-desc">Compare AWS S3 ($0.09/GB), GCP ($0.12/GB), and Azure ($0.087/GB) bandwidth bills against R2 &amp; B2.</div></a><a class="hub-card" href="/gcp-egress-vs-cloudflare-r2/"><span class="badge badge-low">GCP $0.12/GB ESCAPE</span><div class="hub-card-title">GCP Storage Egress Escape →</div><div class="hub-card-desc">Compare Google Cloud Storage Standard ($0.02/GB, $0.12/GB internet egress) vs Cloudflare R2 ($0.015/GB) &amp; AWS S3 ($0.09/GB).</div></a><a class="hub-card" href="/azure-blob-egress-calculator/"><span class="badge badge-low">AZURE BLOB EGRESS</span><div class="hub-card-title">Azure Blob Egress Calculator →</div><div class="hub-card-desc">Compare Microsoft Azure Blob Hot ($0.018/GB, $0.087/GB (after 100 GB free)) vs Cloudflare R2 ($0.015/GB) &amp; AWS S3 ($0.09/GB).</div></a></div></section>
     <footer class="footer"><div>Methodology: 1 TB = 1,000 GB decimal cloud billing unit. Public standard NA/EU rates verified every 6 hours via GitHub Actions against official vendor pricing &amp; AWS Price List API.</div></footer>
   </main>
   <script>

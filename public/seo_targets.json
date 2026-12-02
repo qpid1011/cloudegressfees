@@ -1,11 +1,11 @@
 {
-  "version": "5.0",
+  "version": "5.5",
   "site": "CloudEgressFees.com",
   "host": "cloudegressfees.com",
-  "updated_at": "2026-11-24",
+  "updated_at": "2026-12-02",
   "anti_spam_guardrails": {
     "max_new_pages_per_week": 2,
-    "max_total_pages": 15,
+    "max_total_pages": 30,
     "min_providers_per_page": 3,
     "require_live_telemetry": true,
     "gsc_verified_seeds": [
@@ -20,6 +20,11 @@
         "target_slug": "zero-egress-cloud-storage"
       }
     ]
+  },
+  "baseline_gsc_audit": {
+    "verified_date": "2026-12-01",
+    "indexed_count": 8,
+    "sitemap_urls": 8
   },
   "pages": [
     {
@@ -310,6 +315,98 @@
           "a": "At 20 TB stored + 50 TB/mo transfer, Cloudflare R2 and Fastly Object Storage cost $3,600/yr ($0 egress), while Bunny.net costs $8,400/yr ($0.01/GB NA/EU CDN)\u2014all drastically below {aws_yr}/yr on AWS S3."
         }
       ]
+    },
+    {
+      "slug": "gcp-egress-vs-cloudflare-r2",
+      "hub_badge": "GCP $0.12/GB ESCAPE",
+      "hub_label": "GCP Storage Egress Escape",
+      "hub_summary": "Compare Google Cloud Storage Standard ($0.02/GB, $0.12/GB internet egress) vs Cloudflare R2 ($0.015/GB) & AWS S3 ($0.09/GB).",
+      "target_keyword": "Google Cloud Storage Egress ($0.12/GB) Escape Calculator",
+      "title": "Google Cloud Storage Egress ($0.12/GB) Escape Calculator (2026)",
+      "h1": "Google Cloud Storage Egress ($0.12/GB) Escape Calculator",
+      "meta_description": "Live FinOps TCO calculator for Google Cloud Storage Standard ($0.02/GB, $0.12/GB internet egress) vs Cloudflare R2 ($0.015/GB, $0.00/GB Zero Egress) and AWS S3 bandwidth bills.",
+      "hero_subtitle": "Side-by-side S3 storage & outbound bandwidth benchmark comparing Google Cloud Storage Standard, Cloudflare R2, Backblaze B2 Cloud Storage, and AWS S3 Standard (Offer v{aws_offer_version}).",
+      "filter_mode": "explicit_ids",
+      "provider_ids": [
+        "gcp_gcs",
+        "cloudflare_r2",
+        "backblaze_b2",
+        "tigris",
+        "aws_s3"
+      ],
+      "sort_mode": "monthly_asc",
+      "default_stored_tb": 20,
+      "default_egress_tb": 50,
+      "focus_kpis": [
+        "gcp_gcs",
+        "cloudflare_r2",
+        "backblaze_b2"
+      ],
+      "caveats": [
+        "Google Cloud Storage Standard ($0.02/GB storage, $0.12/GB internet egress): Standard NA/EU internet egress $0.12/GB (higher in APAC); Class A/B ops & inter-region replication extra. Reference 20 TB + 50 TB/mo annual bill: {gcp_gcs_yr}/yr vs {aws_yr}/yr on AWS S3.",
+        "Cloudflare R2 ($0.015/GB storage, $0.00/GB Zero Egress): Unconditional $0.00/GB internet egress (no egress-to-storage ratio cap); Class A $4.50/M & Class B $0.36/M ops. Reference 20 TB + 50 TB/mo annual bill: {cloudflare_r2_yr}/yr.",
+        "Highest Hyperscaler Egress Alert: Google Cloud Storage Standard bills $0.12/GB on public internet egress (33% higher than AWS S3)\u2014making dual-write R2/B2 offload high-ROI. Backblaze B2 Cloud Storage ({backblaze_b2_yr}/yr) is included as a live cross-check tier."
+      ],
+      "faqs": [
+        {
+          "q": "How much does Google Cloud Storage Standard vs Cloudflare R2 cost compared to AWS S3 at 20 TB stored and 50 TB/mo egress?",
+          "a": "At 20 TB stored + 50 TB/mo outbound transfer, Google Cloud Storage Standard costs {gcp_gcs_mo}/mo ({gcp_gcs_yr}/yr) and Cloudflare R2 costs {cloudflare_r2_mo}/mo ({cloudflare_r2_yr}/yr), versus {aws_yr}/yr on AWS S3 Standard. Migrating to {page_best_name} ({page_best_yr}/yr) saves {page_max_save_yr}/yr."
+        },
+        {
+          "q": "What egress caps, minimum retention windows, or CDN rules differ between Google Cloud Storage Standard and Cloudflare R2?",
+          "a": "Google Cloud Storage Standard: Standard NA/EU internet egress $0.12/GB (higher in APAC); Class A/B ops & inter-region replication extra. By contrast, Cloudflare R2: Unconditional $0.00/GB internet egress (no egress-to-storage ratio cap); Class A $4.50/M & Class B $0.36/M ops. Adjust the Stored TB and Monthly Egress TB sliders above to test 1:1 through 5x read ratios."
+        },
+        {
+          "q": "Which provider has the lowest verified annual TCO in this GCP Storage Egress Escape comparison?",
+          "a": "Across this benchmark group at 20 TB stored + 50 TB/mo egress, {page_best_name} delivers the lowest annual TCO at {page_best_yr}/yr\u2014capturing {page_max_save_yr}/yr in savings vs AWS S3 ({aws_yr}/yr)."
+        }
+      ]
+    },
+    {
+      "slug": "azure-blob-egress-calculator",
+      "hub_badge": "AZURE BLOB EGRESS",
+      "hub_label": "Azure Blob Egress Calculator",
+      "hub_summary": "Compare Microsoft Azure Blob Hot ($0.018/GB, $0.087/GB (after 100 GB free)) vs Cloudflare R2 ($0.015/GB) & AWS S3 ($0.09/GB).",
+      "target_keyword": "Azure Blob Storage Egress Fees vs R2, B2 & Wasabi Calculator",
+      "title": "Azure Blob Storage Egress Fees vs R2, B2 & Wasabi Calculator",
+      "h1": "Azure Blob Storage Egress Fees vs R2, B2 & Wasabi Calculator",
+      "meta_description": "Live FinOps TCO calculator for Microsoft Azure Blob Hot ($0.018/GB, $0.087/GB (after 100 GB free)) vs Cloudflare R2 ($0.015/GB, $0.00/GB Zero Egress) and AWS S3 bandwidth bills.",
+      "hero_subtitle": "Side-by-side S3 storage & outbound bandwidth benchmark comparing Microsoft Azure Blob Hot, Cloudflare R2, Wasabi Hot Cloud Storage, and AWS S3 Standard (Offer v{aws_offer_version}).",
+      "filter_mode": "explicit_ids",
+      "provider_ids": [
+        "azure_blob",
+        "cloudflare_r2",
+        "backblaze_b2",
+        "wasabi",
+        "aws_s3"
+      ],
+      "sort_mode": "monthly_asc",
+      "default_stored_tb": 20,
+      "default_egress_tb": 50,
+      "focus_kpis": [
+        "azure_blob",
+        "cloudflare_r2",
+        "wasabi"
+      ],
+      "caveats": [
+        "Microsoft Azure Blob Hot ($0.018/GB storage, $0.087/GB (after 100 GB free)): First 100 GB/mo internet egress free, then $0.087/GB; native Azure Blob REST API (S3 via gateway). Reference 20 TB + 50 TB/mo annual bill: {azure_blob_yr}/yr vs {aws_yr}/yr on AWS S3.",
+        "Cloudflare R2 ($0.015/GB storage, $0.00/GB Zero Egress): Unconditional $0.00/GB internet egress (no egress-to-storage ratio cap); Class A $4.50/M & Class B $0.36/M ops. Reference 20 TB + 50 TB/mo annual bill: {cloudflare_r2_yr}/yr.",
+        "Azure API & Egress Offload: Azure Blob Hot bills $0.087/GB after 100 GB/mo free and uses Azure REST API natively; S3 gateways or R2/B2 mirrors slash public download spend by 94%\u201397%. Wasabi Hot Cloud Storage ({wasabi_yr}/yr) is included as a live cross-check tier."
+      ],
+      "faqs": [
+        {
+          "q": "How much does Microsoft Azure Blob Hot vs Cloudflare R2 cost compared to AWS S3 at 20 TB stored and 50 TB/mo egress?",
+          "a": "At 20 TB stored + 50 TB/mo outbound transfer, Microsoft Azure Blob Hot costs {azure_blob_mo}/mo ({azure_blob_yr}/yr) and Cloudflare R2 costs {cloudflare_r2_mo}/mo ({cloudflare_r2_yr}/yr), versus {aws_yr}/yr on AWS S3 Standard. Migrating to {page_best_name} ({page_best_yr}/yr) saves {page_max_save_yr}/yr."
+        },
+        {
+          "q": "What egress caps, minimum retention windows, or CDN rules differ between Microsoft Azure Blob Hot and Cloudflare R2?",
+          "a": "Microsoft Azure Blob Hot: First 100 GB/mo internet egress free, then $0.087/GB; native Azure Blob REST API (S3 via gateway). By contrast, Cloudflare R2: Unconditional $0.00/GB internet egress (no egress-to-storage ratio cap); Class A $4.50/M & Class B $0.36/M ops. Adjust the Stored TB and Monthly Egress TB sliders above to test 1:1 through 5x read ratios."
+        },
+        {
+          "q": "Which provider has the lowest verified annual TCO in this Azure Blob Egress Calculator comparison?",
+          "a": "Across this benchmark group at 20 TB stored + 50 TB/mo egress, {page_best_name} delivers the lowest annual TCO at {page_best_yr}/yr\u2014capturing {page_max_save_yr}/yr in savings vs AWS S3 ({aws_yr}/yr)."
+        }
+      ]
     }
   ],
   "auto_promotions": [
@@ -330,26 +427,50 @@
       "trigger_score": 601,
       "trigger_source": "google_us_autocomplete",
       "live_providers_verified": 6
+    },
+    {
+      "slug": "gcp-egress-vs-cloudflare-r2",
+      "iso_week": "2026-W49",
+      "promoted_at_utc": "2026-12-02 01:39 UTC",
+      "trigger_query": "gcp egress pricing",
+      "trigger_score": 1250,
+      "trigger_source": "google_us_autocomplete",
+      "live_providers_verified": 5
+    },
+    {
+      "slug": "azure-blob-egress-calculator",
+      "iso_week": "2026-W49",
+      "promoted_at_utc": "2026-12-02 01:39 UTC",
+      "trigger_query": "azure egress cost",
+      "trigger_score": 1250,
+      "trigger_source": "google_us_autocomplete",
+      "live_providers_verified": 5
     }
   ],
   "observed_gsc_queries": [
     {
       "query": "cloudflare r2 vs aws s3",
-      "score": 1252,
+      "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
     },
     {
-      "query": "cloudflare r2 vs s3",
+      "query": "digitalocean spaces pricing",
       "score": 1251,
       "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 vs"
+      "seed": "digitalocean spaces"
     },
     {
       "query": "cloud egress fees",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "cloud egress"
+    },
+    {
+      "query": "zero egress fees",
+      "score": 1250,
+      "source": "google_us_autocomplete",
+      "seed": "zero egress"
     },
     {
       "query": "aws s3 egress cost",
@@ -370,10 +491,10 @@
       "seed": "azure egress"
     },
     {
-      "query": "zero egress fees",
+      "query": "backblaze b2 vs cloudflare r2",
       "score": 1250,
       "source": "google_us_autocomplete",
-      "seed": "zero egress"
+      "seed": "backblaze b2 vs"
     },
     {
       "query": "cloudflare r2 vs backblaze b2",
@@ -382,22 +503,16 @@
       "seed": "cloudflare r2 vs"
     },
     {
-      "query": "wasabi vs horseradish",
+      "query": "digitalocean spaces vs s3 pricing",
       "score": 1250,
       "source": "google_us_autocomplete",
-      "seed": "wasabi vs"
+      "seed": "digitalocean spaces"
     },
     {
-      "query": "backblaze b2 vs cloudflare r2",
-      "score": 1250,
+      "query": "cloudflare r2 vs s3",
+      "score": 1100,
       "source": "google_us_autocomplete",
-      "seed": "backblaze b2 vs"
-    },
-    {
-      "query": "hetzner storage box",
-      "score": 1250,
-      "source": "google_us_autocomplete",
-      "seed": "hetzner storage"
+      "seed": "cloudflare r2 vs"
     },
     {
       "query": "backblaze b2 vs s3",
@@ -419,13 +534,13 @@
     },
     {
       "query": "azure egress cost calculator",
-      "score": 900,
+      "score": 950,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
     },
     {
       "query": "azure egress charges",
-      "score": 750,
+      "score": 800,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
     },
@@ -436,22 +551,16 @@
       "seed": "azure egress"
     },
     {
-      "query": "backblaze b2 vs google drive",
-      "score": 650,
-      "source": "google_us_autocomplete",
-      "seed": "backblaze b2 vs"
-    },
-    {
-      "query": "hetzner storage box pricing",
-      "score": 602,
-      "source": "google_us_autocomplete",
-      "seed": "hetzner storage"
-    },
-    {
-      "query": "cloud egress meaning",
+      "query": "cloud egress pricing comparison",
       "score": 601,
       "source": "google_us_autocomplete",
-      "seed": "cloud egress"
+      "seed": "cloud egress charges"
+    },
+    {
+      "query": "cdn pricing cloudflare",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "cdn pricing"
     },
     {
       "query": "aws s3 egress cost calculator",
@@ -472,16 +581,126 @@
       "seed": "azure egress"
     },
     {
-      "query": "zero egress meaning",
+      "query": "wasabi vs backblaze",
       "score": 601,
       "source": "google_us_autocomplete",
-      "seed": "zero egress"
+      "seed": "wasabi vs"
     },
     {
       "query": "cloudflare r2 vs aws s3 pricing",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
+    },
+    {
+      "query": "storj pricing calculator",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "storj pricing"
+    },
+    {
+      "query": "digitalocean spaces cold storage",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "digitalocean spaces"
+    },
+    {
+      "query": "backblaze b2 pricing calculator",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "backblaze b2 pricing"
+    },
+    {
+      "query": "wasabi pricing calculator",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "wasabi pricing"
+    },
+    {
+      "query": "hetzner pricing vps",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "hetzner pricing"
+    },
+    {
+      "query": "cloudflare r2 pricing vs s3",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 pricing"
     }
-  ]
+  ],
+  "queries_by_slug": {
+    "zero-egress-cloud-storage": [
+      "cloudflare r2 vs aws s3",
+      "zero egress fees",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs s3",
+      "backblaze b2 vs s3"
+    ],
+    "data-egress-costs": [
+      "cloudflare r2 vs aws s3",
+      "gcp egress pricing",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs s3",
+      "gcp egress cost calculator"
+    ],
+    "cloudflare-r2-vs-aws-s3": [
+      "cloudflare r2 vs aws s3",
+      "aws s3 egress cost",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs s3",
+      "backblaze b2 vs s3"
+    ],
+    "wasabi-vs-backblaze-b2": [
+      "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs s3",
+      "backblaze b2 vs s3",
+      "backblaze b2 vs wasabi"
+    ],
+    "eu-sovereign-s3-storage": [
+      "hetzner pricing vps",
+      "ovhcloud pricing vps",
+      "hetzner s3 vs aws s3",
+      "hetzner pricing calculator",
+      "hetzner object storage vs aws s3",
+      "hetzner pricing increase"
+    ],
+    "aws-vs-gcp-vs-azure-egress": [
+      "cloudflare r2 vs aws s3",
+      "aws s3 egress cost",
+      "gcp egress pricing",
+      "azure egress cost",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2"
+    ],
+    "cdn-bandwidth-pricing": [
+      "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs s3",
+      "cdn pricing cloudflare",
+      "cloudflare r2 vs aws s3 pricing"
+    ],
+    "gcp-egress-vs-cloudflare-r2": [
+      "cloudflare r2 vs aws s3",
+      "gcp egress pricing",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs s3",
+      "backblaze b2 vs s3"
+    ],
+    "azure-blob-egress-calculator": [
+      "cloudflare r2 vs aws s3",
+      "azure egress cost",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs s3",
+      "backblaze b2 vs s3"
+    ]
+  }
 }

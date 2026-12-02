@@ -25,6 +25,11 @@ jobs:
         with:
           python-version: "3.11"
       - name: Fetch live AWS Price List metadata & probe 18 cloud storage/CDN providers
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
         run: |
           python3 scripts/sync_egress_fees.py
           python3 scripts/discover_seo_queries.py
@@ -61,5 +66,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Ping IndexNow after Pages deploy
-        run: python3 scripts/prerender_seo.py --ping-indexnow || true
+      - name: Ping IndexNow & submit GSC sitemap after Pages deploy
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+        run: |
+          python3 scripts/prerender_seo.py --ping-indexnow || true
+          python3 scripts/gsc_autopilot.py --submit-sitemap --site-prop "sc-domain:cloudegressfees.com" --sitemap-url "https://cloudegressfees.com/sitemap.xml" || true

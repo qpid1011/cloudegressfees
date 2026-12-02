@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Closed-Loop Programmatic SEO & Multi-Day Historical Price Trend Builder (v5.0) for CloudEgressFees.com."""
+"""Closed-Loop Programmatic SEO & Multi-Day Historical Price Trend Builder (v5.5) for CloudEgressFees.com."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -7,6 +7,12 @@ import html
 import json
 from pathlib import Path
 import re
+import sys
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from gsc_autopilot import ensure_root_favicon
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 PUBLIC_DIR = ROOT_DIR / "public"
@@ -242,10 +248,48 @@ def _build_hub_block(pages: list[dict[str, object]], hist: dict[str, object], li
     )
 
 
+class _SafeCtx(dict):
+    def __missing__(self, key: str) -> str:
+        return "{" + str(key) + "}"
+
+
+def _extract_title_h1(doc: str) -> tuple[str, str]:
+    t_m = re.search(r"<title\b[^>]*>.*?</title>", doc, flags=re.DOTALL | re.IGNORECASE)
+    h_m = re.search(r"<h1\b[^>]*>.*?</h1>", doc, flags=re.DOTALL | re.IGNORECASE)
+    return (t_m.group(0) if t_m else "", h_m.group(0) if h_m else "")
+
+
+def _enrich_keywords(pg: dict[str, object], targets: dict[str, object]) -> list[str]:
+    slug = str(pg["slug"])
+    base = [str(pg["target_keyword"]), "cloud egress fees", slug.replace("-", " ")]
+    seen = {k.strip().lower() for k in base if k.strip()}
+    by_slug = list((dict(targets.get("queries_by_slug") or {})).get(slug) or [])
+    raw_obs = [str(x.get("query") if isinstance(x, dict) else x).strip() for x in list(targets.get("observed_gsc_queries") or [])]
+    stop = {"vs", "and", "the", "for", "cloud", "storage", "egress", "pricing", "costs", "cost", "fees", "calculator", "s3"}
+    tokens = {t for t in re.findall(r"[a-z0-9]+", slug.lower()) if len(t) >= 2 and t not in stop}
+    for pid in list(pg.get("provider_ids") or []) + list(pg.get("focus_kpis") or []):
+        tokens.update(t for t in str(pid).lower().split("_") if len(t) >= 2 and t not in {"aws", "s3", "net", "cloud", "blob", "gcs"})
+    extras: list[str] = []
+    for cand in by_slug:
+        ql = str(cand).strip().lower()
+        if ql and ql not in seen and len(extras) < 5:
+            seen.add(ql)
+            extras.append(ql)
+    for cand in raw_obs:
+        ql = cand.lower()
+        if not ql or ql in seen or len(extras) >= 5:
+            continue
+        if not tokens or any(tok in ql for tok in tokens):
+            seen.add(ql)
+            extras.append(ql)
+    return base + extras
+
+
 def build_all() -> dict[str, object]:
+    ensure_root_favicon(PUBLIC_DIR, rgb=(3, 105, 161))
     fees, targets = json.loads(FEES_PATH.read_text(encoding="utf-8")), json.loads(TARGETS_PATH.read_text(encoding="utf-8"))
     providers, pages = list(fees.get("providers") or []), list(targets.get("pages") or [])
-    if len(pages) > int((targets.get("anti_spam_guardrails") or {}).get("max_total_pages") or 15):
+    if len(pages) > int((targets.get("anti_spam_guardrails") or {}).get("max_total_pages") or 30):
         raise RuntimeError("Exceeded max_total_pages guardrail")
     by_id = {str(p["id"]): p for p in providers}
     hist = _load_history_telemetry(providers, dict(fees.get("aws_price_list_telemetry") or {}))
@@ -253,7 +297,15 @@ def build_all() -> dict[str, object]:
     aws_p, now_dt = by_id["aws_s3"], datetime.now(timezone.utc)
     aws_w, iso_str, day_str = aws_p["workload_20tb_50tb"], now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"), now_dt.strftime("%Y-%m-%d")
     yr_of = lambda pid: _fmt_usd(by_id[pid]["workload_20tb_50tb"]["annual_total_usd"])
+    pid_ctx: dict[str, object] = {}
+    for p in providers:
+        pid, pw = str(p["id"]), p["workload_20tb_50tb"]
+        pid_ctx[f"{pid}_mo"] = _fmt_usd(float(pw["monthly_total_usd"]))
+        pid_ctx[f"{pid}_yr"] = _fmt_usd(float(pw["annual_total_usd"]))
+        pid_ctx[f"{pid}_eg_mo"] = _fmt_usd(float(pw["egress_monthly_usd"]))
+        pid_ctx[f"{pid}_save_yr"] = _fmt_usd(float(pw.get("annual_savings_vs_aws_usd") or 0.0))
     base_ctx = {
+        **pid_ctx,
         "snap_days": hist["snap_days"], "first_date": hist["first_date"], "last_date": hist["last_date"],
         "aws_offer_version": hist["aws_offer_version"], "offer_versions_count": hist["offer_versions_count"], "live_count": live_cnt, "total_count": total_cnt,
         "aws_mo": _fmt_usd(aws_w["monthly_total_usd"]), "aws_eg_mo": _fmt_usd(aws_w["egress_monthly_usd"]), "aws_yr": _fmt_usd(aws_w["annual_total_usd"]),
@@ -266,22 +318,25 @@ def build_all() -> dict[str, object]:
         "imp_yr": yr_of("impossible_cloud"), "hetzner_yr": yr_of("hetzner"), "ovh_yr": yr_of("ovhcloud"), "scaleway_yr": yr_of("scaleway"),
     }
 
-    idx_doc, hub_html = INDEX_HTML_PATH.read_text(encoding="utf-8"), _build_hub_block(pages, hist, live_cnt, total_cnt)
-    idx_doc = re.sub(r"<!-- SEO_HUB_START -->.*?<!-- SEO_HUB_END -->", lambda _: hub_html, idx_doc, count=1, flags=re.DOTALL) if "<!-- SEO_HUB_START -->" in idx_doc else idx_doc.replace('<section class="filter-bar"', f'{hub_html}\n\n    <section class="filter-bar"', 1)
+    orig_idx, hub_html = INDEX_HTML_PATH.read_text(encoding="utf-8"), _build_hub_block(pages, hist, live_cnt, total_cnt)
+    frozen_sig = _extract_title_h1(orig_idx)
+    idx_doc = re.sub(r"<!-- SEO_HUB_START -->.*?<!-- SEO_HUB_END -->", lambda _: hub_html, orig_idx, count=1, flags=re.DOTALL) if "<!-- SEO_HUB_START -->" in orig_idx else orig_idx.replace('<section class="filter-bar"', f'{hub_html}\n\n    <section class="filter-bar"', 1)
+    if not all(frozen_sig) or _extract_title_h1(idx_doc) != frozen_sig:
+        raise RuntimeError("Homepage <title> or <h1> freeze-check failed during hub injection")
     INDEX_HTML_PATH.write_text(idx_doc, encoding="utf-8")
 
     built_summary: list[dict[str, object]] = []
     for pg in pages:
         slug, (rows, js_sort) = str(pg["slug"]), _select_providers(pg, providers, dict(hist["deltas"]))
         best = sorted([r for r in rows if r["id"] != "aws_s3"], key=lambda r: float(r["workload_20tb_50tb"]["annual_total_usd"]))[0]
-        ctx = {**base_ctx, "page_best_name": best["name"], "page_best_yr": _fmt_usd(best["workload_20tb_50tb"]["annual_total_usd"]), "page_max_save_yr": _fmt_usd(best["workload_20tb_50tb"]["annual_savings_vs_aws_usd"])}
+        ctx = _SafeCtx({**base_ctx, "page_best_name": best["name"], "page_best_mo": _fmt_usd(best["workload_20tb_50tb"]["monthly_total_usd"]), "page_best_yr": _fmt_usd(best["workload_20tb_50tb"]["annual_total_usd"]), "page_max_save_yr": _fmt_usd(best["workload_20tb_50tb"]["annual_savings_vs_aws_usd"])})
         canon, hero_sub = f"{SITE_URL}{slug}/", str(pg["hero_subtitle"]).format_map(ctx)
         faqs = [{"q": str(f["q"]).format_map(ctx), "a": str(f["a"]).format_map(ctx)} for f in list(pg.get("faqs") or [])]
         caveats, focus_ids = [str(c).format_map(ctx) for c in list(pg.get("caveats") or [])], list(pg.get("focus_kpis") or [])[:3]
         ld_graph = {
             "@context": "https://schema.org",
             "@graph": [
-                {"@type": "Dataset", "name": str(pg["h1"]), "description": str(pg["meta_description"]), "url": canon, "dateModified": iso_str, "temporalCoverage": f"{hist['first_date']}/{hist['last_date']}", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}egress_fees.json"}, "keywords": [str(pg["target_keyword"]), "cloud egress fees", slug.replace("-", " ")]},
+                {"@type": "Dataset", "name": str(pg["h1"]), "description": str(pg["meta_description"]), "url": canon, "dateModified": iso_str, "temporalCoverage": f"{hist['first_date']}/{hist['last_date']}", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}egress_fees.json"}, "keywords": _enrich_keywords(pg, targets)},
                 {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL}, {"@type": "ListItem", "position": 2, "name": str(pg["h1"]), "item": canon}]},
                 {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faqs]},
             ],
@@ -299,7 +354,7 @@ def build_all() -> dict[str, object]:
         caveat_html = "".join(f"<li>{_esc(c)}</li>" for c in caveats)
         faq_html = "".join(f'<div class="faq-item"><strong>{_esc(f["q"])}</strong><p>{_esc(f["a"])}</p></div>' for f in faqs)
         sub_html = (
-            f'<!DOCTYPE html>\n<html lang="en" class="light-theme">\n<head>\n  <meta charset="utf-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1" />\n  <title>{_esc(pg["title"])}</title>\n  <meta name="description" content="{_esc(pg["meta_description"])}" />\n  <link rel="canonical" href="{_esc(canon)}" />\n{GA4_SNIPPET}\n'
+            f'<!DOCTYPE html>\n<html lang="en" class="light-theme">\n<head>\n  <meta charset="utf-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1" />\n  <title>{_esc(pg["title"])}</title>\n  <meta name="description" content="{_esc(pg["meta_description"])}" />\n  <link rel="icon" href="/favicon.ico" />\n  <link rel="canonical" href="{_esc(canon)}" />\n{GA4_SNIPPET}\n'
             f'  <meta property="og:title" content="{_esc(pg["title"])}" />\n  <meta property="og:description" content="{_esc(pg["meta_description"])}" />\n  <meta property="og:url" content="{_esc(canon)}" />\n  <meta property="og:type" content="website" />\n  <meta name="twitter:card" content="summary" />\n  <script type="application/ld+json">\n{json.dumps(ld_graph, indent=2)}\n  </script>\n  <style>\n{SUBPAGE_CSS}\n  </style>\n</head>\n'
             f'<body class="light-theme">\n  <header class="topbar"><div class="brand"><a class="brand-link" href="/">💸 CloudEgressFees<span class="brand-dot">.com</span></a><span class="live-pill">{_esc(pg["hub_badge"])}</span><span class="muted-sm">Updated: {_esc(fees.get("updated_at_utc"))} · AWS Offer v{_esc(hist["aws_offer_version"])}</span></div>'
             '<div class="topbar-actions"><a class="btn" href="/">← All 18 Clouds</a><button class="btn" onclick="exportSubCsv()">📥 Export CSV</button><button id="theme-btn" class="btn" onclick="toggleTheme()">🌙 Dark Mode</button></div></header>\n  <main class="container">\n'
@@ -325,7 +380,7 @@ def build_all() -> dict[str, object]:
         f"  <url>\n    <loc>{SITE_URL}{pg['slug']}/</loc>\n    <lastmod>{day_str}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.85</priority>\n  </url>" for pg in pages
     ]
     SITEMAP_PATH.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls_xml) + "\n</urlset>\n", encoding="utf-8")
-    return {"version": "5.0", "history_days": hist["snap_days"], "aws_offer_version": hist["aws_offer_version"], "pages_built": built_summary}
+    return {"version": "5.5", "sitemap_urls": len(urls_xml), "history_days": hist["snap_days"], "aws_offer_version": hist["aws_offer_version"], "pages_built": built_summary}
 
 
 if __name__ == "__main__":
