@@ -485,7 +485,7 @@
       "seed": "gcp egress"
     },
     {
-      "query": "azure egress cost",
+      "query": "azure egress costs",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
@@ -674,7 +674,7 @@
       "cloudflare r2 vs aws s3",
       "aws s3 egress cost",
       "gcp egress pricing",
-      "azure egress cost",
+      "azure egress costs",
       "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2"
     ],
@@ -696,7 +696,7 @@
     ],
     "azure-blob-egress-calculator": [
       "cloudflare r2 vs aws s3",
-      "azure egress cost",
+      "azure egress costs",
       "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3",
