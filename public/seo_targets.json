@@ -2,7 +2,7 @@
   "version": "5.5",
   "site": "CloudEgressFees.com",
   "host": "cloudegressfees.com",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "anti_spam_guardrails": {
     "max_new_pages_per_week": 2,
     "max_total_pages": 30,
