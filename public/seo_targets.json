@@ -2,7 +2,7 @@
   "version": "5.5",
   "site": "CloudEgressFees.com",
   "host": "cloudegressfees.com",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "anti_spam_guardrails": {
     "max_new_pages_per_week": 2,
     "max_total_pages": 30,
@@ -620,27 +620,33 @@
     },
     {
       "query": "cloudflare r2 vs s3",
-      "score": 1100,
+      "score": 1050,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
     },
     {
       "query": "backblaze b2 vs s3",
-      "score": 1051,
-      "source": "google_us_autocomplete",
-      "seed": "backblaze b2 vs"
-    },
-    {
-      "query": "backblaze b2 vs wasabi",
-      "score": 1050,
+      "score": 1001,
       "source": "google_us_autocomplete",
       "seed": "backblaze b2 vs"
     },
     {
       "query": "azure egress cost calculator",
-      "score": 950,
+      "score": 1000,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "backblaze b2 vs wasabi",
+      "score": 1000,
+      "source": "google_us_autocomplete",
+      "seed": "backblaze b2 vs"
+    },
+    {
+      "query": "gcp egress cost calculator",
+      "score": 800,
+      "source": "google_us_autocomplete",
+      "seed": "gcp egress"
     },
     {
       "query": "azure egress charges",
@@ -649,16 +655,16 @@
       "seed": "azure egress"
     },
     {
-      "query": "gcp egress cost calculator",
-      "score": 750,
-      "source": "google_us_autocomplete",
-      "seed": "gcp egress"
-    },
-    {
       "query": "azure egress pricing",
-      "score": 650,
+      "score": 700,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "ovhcloud pricing vps",
+      "score": 650,
+      "source": "google_us_autocomplete",
+      "seed": "ovhcloud pricing"
     },
     {
       "query": "cloud egress pricing comparison",
@@ -709,12 +715,6 @@
       "seed": "storj pricing"
     },
     {
-      "query": "digitalocean spaces cold storage",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "digitalocean spaces"
-    },
-    {
       "query": "backblaze b2 pricing calculator",
       "score": 601,
       "source": "google_us_autocomplete",
@@ -733,7 +733,7 @@
       "seed": "hetzner pricing"
     },
     {
-      "query": "cloudflare r2 pricing vs s3",
+      "query": "cloudflare r2 pricing per tb",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 pricing"
@@ -773,12 +773,12 @@
       "backblaze b2 vs wasabi"
     ],
     "eu-sovereign-s3-storage": [
-      "hetzner pricing vps",
       "ovhcloud pricing vps",
+      "hetzner pricing vps",
       "hetzner s3 vs aws s3",
       "hetzner pricing calculator",
-      "hetzner object storage vs aws s3",
-      "hetzner pricing increase"
+      "ovhcloud gpu pricing",
+      "hetzner object storage vs aws s3"
     ],
     "aws-vs-gcp-vs-azure-egress": [
       "cloudflare r2 vs aws s3",
