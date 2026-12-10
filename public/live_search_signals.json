@@ -1,12 +1,12 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-10 03:32 UTC",
+  "updated_at_utc": "2026-12-10 23:27 UTC",
   "iso_week": "2026-W50",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
-  "total_signals_collected": 190,
-  "commercial_signals_verified": 145,
+  "total_signals_collected": 196,
+  "commercial_signals_verified": 151,
   "candidate_pool_total": 16,
   "candidate_pool_ready": 12,
   "adaptive_gate": {
@@ -114,10 +114,28 @@
       "seed": "gcp egress"
     },
     {
+      "query": "egress through a storage room",
+      "score": 780,
+      "source": "bing_us_autocomplete",
+      "seed": "no egress object storage"
+    },
+    {
       "query": "azure egress charges",
       "score": 750,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "what does no egress mean",
+      "score": 740,
+      "source": "bing_us_autocomplete",
+      "seed": "no egress object storage"
+    },
+    {
+      "query": "no change in egress",
+      "score": 700,
+      "source": "bing_us_autocomplete",
+      "seed": "no egress object storage"
     },
     {
       "query": "azure egress pricing",
@@ -126,10 +144,22 @@
       "seed": "azure egress"
     },
     {
+      "query": "do not block egress",
+      "score": 660,
+      "source": "bing_us_autocomplete",
+      "seed": "no egress object storage"
+    },
+    {
       "query": "ovhcloud pricing vps",
       "score": 650,
       "source": "google_us_autocomplete",
       "seed": "ovhcloud pricing"
+    },
+    {
+      "query": "storage account egress costs",
+      "score": 620,
+      "source": "bing_us_autocomplete",
+      "seed": "no egress object storage"
     },
     {
       "query": "cloud egress pricing comparison",
@@ -172,36 +202,6 @@
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
-    },
-    {
-      "query": "storj pricing calculator",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "storj pricing"
-    },
-    {
-      "query": "backblaze b2 pricing calculator",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "backblaze b2 pricing"
-    },
-    {
-      "query": "wasabi pricing calculator",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "wasabi pricing"
-    },
-    {
-      "query": "hetzner pricing vps",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "hetzner pricing"
-    },
-    {
-      "query": "cloudflare r2 pricing per tb",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 pricing"
     }
   ]
 }
