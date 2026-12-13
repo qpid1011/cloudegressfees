@@ -1,12 +1,12 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-12 09:54 UTC",
+  "updated_at_utc": "2026-12-13 04:51 UTC",
   "iso_week": "2026-W50",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
-  "total_signals_collected": 190,
-  "commercial_signals_verified": 145,
+  "total_signals_collected": 186,
+  "commercial_signals_verified": 144,
   "candidate_pool_total": 16,
   "candidate_pool_ready": 12,
   "adaptive_gate": {
@@ -18,7 +18,7 @@
     "weekly_cap": 2,
     "added_this_week": 2,
     "allowed_this_run": 0,
-    "days_since_last_promotion": 5
+    "days_since_last_promotion": 6
   },
   "active_subpages_count": 11,
   "newly_promoted_this_run": [],
