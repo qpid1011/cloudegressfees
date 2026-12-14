@@ -2,7 +2,7 @@
   "version": "5.5",
   "site": "CloudEgressFees.com",
   "host": "cloudegressfees.com",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "anti_spam_guardrails": {
     "max_new_pages_per_week": 2,
     "max_total_pages": 30,
@@ -499,6 +499,98 @@
           "a": "Across this benchmark group at 20 TB stored + 50 TB/mo egress, {page_best_name} delivers the lowest annual TCO at {page_best_yr}/yr\u2014capturing {page_max_save_yr}/yr in savings vs AWS S3 ({aws_yr}/yr)."
         }
       ]
+    },
+    {
+      "slug": "ovhcloud-vs-scaleway-s3",
+      "hub_badge": "OVH VS SCALEWAY \u00b7 EU",
+      "hub_label": "OVHcloud vs Scaleway S3",
+      "hub_summary": "Compare OVHcloud Object Storage ($0.0073/GB, $0.011/GB public ($0 internal)) vs Scaleway Object Storage ($0.011/GB) & AWS S3 ($0.09/GB).",
+      "target_keyword": "OVHcloud vs Scaleway vs Hetzner European S3 Egress Calculator",
+      "title": "OVHcloud vs Scaleway vs Hetzner European S3 Egress Calculator",
+      "h1": "OVHcloud vs Scaleway vs Hetzner European S3 Egress Calculator",
+      "meta_description": "Live FinOps TCO calculator for OVHcloud Object Storage ($0.0073/GB, $0.011/GB public ($0 internal)) vs Scaleway Object Storage ($0.011/GB, 75 GB free, then ~$0.011/GB) and AWS S3 bandwidth bills.",
+      "hero_subtitle": "Side-by-side S3 storage & outbound bandwidth benchmark comparing OVHcloud Object Storage, Scaleway Object Storage, Hetzner Object Storage, and AWS S3 Standard (Offer v{aws_offer_version}).",
+      "filter_mode": "explicit_ids",
+      "provider_ids": [
+        "ovhcloud",
+        "scaleway",
+        "hetzner",
+        "impossible_cloud",
+        "aws_s3"
+      ],
+      "sort_mode": "monthly_asc",
+      "default_stored_tb": 20,
+      "default_egress_tb": 50,
+      "focus_kpis": [
+        "ovhcloud",
+        "scaleway",
+        "hetzner"
+      ],
+      "caveats": [
+        "OVHcloud Object Storage ($0.0073/GB storage, $0.011/GB public ($0 internal)): Standard S3 object storage at $0.0073/GB; $0 internal vRack traffic and flat $0.011/GB public internet egress. Reference 20 TB + 50 TB/mo annual bill: {ovhcloud_yr}/yr vs {aws_yr}/yr on AWS S3.",
+        "Scaleway Object Storage ($0.011/GB storage, 75 GB free, then ~$0.011/GB): EU sovereign Multi-AZ S3 (Paris/Amsterdam/Warsaw); first 75 GB/mo egress free, $0 transfer to Scaleway instances. Reference 20 TB + 50 TB/mo annual bill: {scaleway_yr}/yr.",
+        "vRack & Multi-AZ Sovereignty: OVHcloud ($0 internal vRack) and Scaleway Multi-AZ (Paris/Amsterdam/Warsaw) keep European workloads immune to US CLOUD Act jurisdiction. Hetzner Object Storage ({hetzner_yr}/yr) is included as a live cross-check tier."
+      ],
+      "faqs": [
+        {
+          "q": "How much does OVHcloud Object Storage vs Scaleway Object Storage cost compared to AWS S3 at 20 TB stored and 50 TB/mo egress?",
+          "a": "At 20 TB stored + 50 TB/mo outbound transfer, OVHcloud Object Storage costs {ovhcloud_mo}/mo ({ovhcloud_yr}/yr) and Scaleway Object Storage costs {scaleway_mo}/mo ({scaleway_yr}/yr), versus {aws_yr}/yr on AWS S3 Standard. Migrating to {page_best_name} ({page_best_yr}/yr) saves {page_max_save_yr}/yr."
+        },
+        {
+          "q": "What egress caps, minimum retention windows, or CDN rules differ between OVHcloud Object Storage and Scaleway Object Storage?",
+          "a": "OVHcloud Object Storage: Standard S3 object storage at $0.0073/GB; $0 internal vRack traffic and flat $0.011/GB public internet egress. By contrast, Scaleway Object Storage: EU sovereign Multi-AZ S3 (Paris/Amsterdam/Warsaw); first 75 GB/mo egress free, $0 transfer to Scaleway instances. Adjust the Stored TB and Monthly Egress TB sliders above to test 1:1 through 5x read ratios."
+        },
+        {
+          "q": "Which provider has the lowest verified annual TCO in this OVHcloud vs Scaleway S3 comparison?",
+          "a": "Across this benchmark group at 20 TB stored + 50 TB/mo egress, {page_best_name} delivers the lowest annual TCO at {page_best_yr}/yr\u2014capturing {page_max_save_yr}/yr in savings vs AWS S3 ({aws_yr}/yr)."
+        }
+      ]
+    },
+    {
+      "slug": "wasabi-vs-cloudflare-r2",
+      "hub_badge": "WASABI VS R2 \u00b7 $0/GB",
+      "hub_label": "Wasabi vs Cloudflare R2",
+      "hub_summary": "Compare Wasabi Hot Cloud Storage ($0.007/GB, $0.00/GB Zero Egress*) vs Cloudflare R2 ($0.015/GB) & AWS S3 ($0.09/GB).",
+      "target_keyword": "Wasabi vs Cloudflare R2 Zero-Egress Cloud Storage Comparison",
+      "title": "Wasabi vs Cloudflare R2 Zero-Egress Cloud Storage Comparison",
+      "h1": "Wasabi vs Cloudflare R2 Zero-Egress Cloud Storage Comparison",
+      "meta_description": "Live FinOps TCO calculator for Wasabi Hot Cloud Storage ($0.007/GB, $0.00/GB Zero Egress*) vs Cloudflare R2 ($0.015/GB, $0.00/GB Zero Egress) and AWS S3 bandwidth bills.",
+      "hero_subtitle": "Side-by-side S3 storage & outbound bandwidth benchmark comparing Wasabi Hot Cloud Storage, Cloudflare R2, Backblaze B2 Cloud Storage, and AWS S3 Standard (Offer v{aws_offer_version}).",
+      "filter_mode": "explicit_ids",
+      "provider_ids": [
+        "wasabi",
+        "cloudflare_r2",
+        "backblaze_b2",
+        "impossible_cloud",
+        "aws_s3"
+      ],
+      "sort_mode": "monthly_asc",
+      "default_stored_tb": 20,
+      "default_egress_tb": 50,
+      "focus_kpis": [
+        "wasabi",
+        "cloudflare_r2",
+        "backblaze_b2"
+      ],
+      "caveats": [
+        "Wasabi Hot Cloud Storage ($0.007/GB storage, $0.00/GB Zero Egress*): $0 egress & $0 API calls; 90-day minimum storage retention policy; fair-use targets monthly egress <= active stored volume. Reference 20 TB + 50 TB/mo annual bill: {wasabi_yr}/yr vs {aws_yr}/yr on AWS S3.",
+        "Cloudflare R2 ($0.015/GB storage, $0.00/GB Zero Egress): Unconditional $0.00/GB internet egress (no egress-to-storage ratio cap); Class A $4.50/M & Class B $0.36/M ops. Reference 20 TB + 50 TB/mo annual bill: {cloudflare_r2_yr}/yr.",
+        "Retention & Read-Ratio Boundary: Wasabi cuts raw storage cost 53% below R2 ($0.00699 vs $0.015/GB) with $0 API fees, while R2 removes Wasabi's 90-day retention and 1:1 fair-use ceiling. Backblaze B2 Cloud Storage ({backblaze_b2_yr}/yr) is included as a live cross-check tier."
+      ],
+      "faqs": [
+        {
+          "q": "How much does Wasabi Hot Cloud Storage vs Cloudflare R2 cost compared to AWS S3 at 20 TB stored and 50 TB/mo egress?",
+          "a": "At 20 TB stored + 50 TB/mo outbound transfer, Wasabi Hot Cloud Storage costs {wasabi_mo}/mo ({wasabi_yr}/yr) and Cloudflare R2 costs {cloudflare_r2_mo}/mo ({cloudflare_r2_yr}/yr), versus {aws_yr}/yr on AWS S3 Standard. Migrating to {page_best_name} ({page_best_yr}/yr) saves {page_max_save_yr}/yr."
+        },
+        {
+          "q": "What egress caps, minimum retention windows, or CDN rules differ between Wasabi Hot Cloud Storage and Cloudflare R2?",
+          "a": "Wasabi Hot Cloud Storage: $0 egress & $0 API calls; 90-day minimum storage retention policy; fair-use targets monthly egress <= active stored volume. By contrast, Cloudflare R2: Unconditional $0.00/GB internet egress (no egress-to-storage ratio cap); Class A $4.50/M & Class B $0.36/M ops. Adjust the Stored TB and Monthly Egress TB sliders above to test 1:1 through 5x read ratios."
+        },
+        {
+          "q": "Which provider has the lowest verified annual TCO in this Wasabi vs Cloudflare R2 comparison?",
+          "a": "Across this benchmark group at 20 TB stored + 50 TB/mo egress, {page_best_name} delivers the lowest annual TCO at {page_best_yr}/yr\u2014capturing {page_max_save_yr}/yr in savings vs AWS S3 ({aws_yr}/yr)."
+        }
+      ]
     }
   ],
   "auto_promotions": [
@@ -555,15 +647,27 @@
       "trigger_score": 1251,
       "trigger_source": "google_us_autocomplete",
       "live_providers_verified": 5
+    },
+    {
+      "slug": "ovhcloud-vs-scaleway-s3",
+      "iso_week": "2026-W51",
+      "promoted_at_utc": "2026-12-14 14:49 UTC",
+      "trigger_query": "ovhcloud pricing vps",
+      "trigger_score": 700,
+      "trigger_source": "google_us_autocomplete",
+      "live_providers_verified": 5
+    },
+    {
+      "slug": "wasabi-vs-cloudflare-r2",
+      "iso_week": "2026-W51",
+      "promoted_at_utc": "2026-12-14 14:49 UTC",
+      "trigger_query": "wasabi vs fake wasabi",
+      "trigger_score": 601,
+      "trigger_source": "google_us_autocomplete",
+      "live_providers_verified": 5
     }
   ],
   "observed_gsc_queries": [
-    {
-      "query": "cloudflare r2 vs aws s3",
-      "score": 1252,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 vs"
-    },
     {
       "query": "backblaze b2 vs cloudflare r2",
       "score": 1251,
@@ -571,7 +675,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs backblaze b2",
+      "query": "cloudflare r2 vs aws s3",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -619,7 +723,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs s3",
+      "query": "cloudflare r2 vs backblaze b2",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -629,6 +733,12 @@
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "digitalocean spaces"
+    },
+    {
+      "query": "cloudflare r2 vs s3",
+      "score": 1050,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 vs"
     },
     {
       "query": "azure egress charges",
@@ -741,34 +851,34 @@
   ],
   "queries_by_slug": {
     "zero-egress-cloud-storage": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "zero egress fees",
       "backblaze b2 vs wasabi",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "data-egress-costs": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "gcp egress cost",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3",
       "gcp egress cost calculator"
     ],
     "cloudflare-r2-vs-aws-s3": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "aws s3 egress cost",
       "backblaze b2 vs wasabi",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "wasabi-vs-backblaze-b2": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "backblaze b2 vs wasabi",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3",
       "backblaze b2 vs s3"
     ],
@@ -781,52 +891,68 @@
       "hetzner object storage vs aws s3"
     ],
     "aws-vs-gcp-vs-azure-egress": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "aws s3 egress cost",
       "gcp egress cost",
-      "azure egress cost"
+      "azure egress cost",
+      "backblaze b2 vs wasabi"
     ],
     "cdn-bandwidth-pricing": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs aws s3",
       "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3",
       "cloudflare r2 vs aws s3 pricing",
       "cdn pricing cloudflare"
     ],
     "gcp-egress-vs-cloudflare-r2": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "gcp egress cost",
       "backblaze b2 vs wasabi",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "azure-blob-egress-calculator": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "azure egress cost",
       "backblaze b2 vs wasabi",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "backblaze-b2-vs-cloudflare-r2": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "backblaze b2 vs wasabi",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3",
       "backblaze b2 vs s3"
     ],
     "digitalocean-spaces-vs-s3": [
-      "cloudflare r2 vs aws s3",
       "backblaze b2 vs cloudflare r2",
-      "cloudflare r2 vs backblaze b2",
+      "cloudflare r2 vs aws s3",
       "digitalocean spaces pricing",
+      "cloudflare r2 vs backblaze b2",
+      "digitalocean spaces vs s3 pricing",
+      "cloudflare r2 vs s3"
+    ],
+    "ovhcloud-vs-scaleway-s3": [
+      "ovhcloud pricing vps",
+      "hetzner pricing vps",
+      "hetzner s3 vs aws s3",
+      "hetzner pricing calculator",
+      "ovhcloud gpu pricing",
+      "hetzner object storage vs aws s3"
+    ],
+    "wasabi-vs-cloudflare-r2": [
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs aws s3",
+      "backblaze b2 vs wasabi",
+      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3",
-      "digitalocean spaces vs s3 pricing"
+      "backblaze b2 vs s3"
     ]
   }
 }
