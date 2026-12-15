@@ -1,46 +1,27 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-14 14:49 UTC",
+  "updated_at_utc": "2026-12-15 14:21 UTC",
   "iso_week": "2026-W51",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
-  "total_signals_collected": 191,
-  "commercial_signals_verified": 145,
+  "total_signals_collected": 183,
+  "commercial_signals_verified": 137,
   "candidate_pool_total": 16,
   "candidate_pool_ready": 10,
   "adaptive_gate": {
     "gate_state": "GREEN_EXPAND",
     "sensor_mode": "baseline_pacer",
     "indexed_count": 10,
-    "sitemap_urls_checked": 12,
-    "indexed_ratio": 0.833,
+    "sitemap_urls_checked": 14,
+    "indexed_ratio": 0.714,
     "weekly_cap": 2,
-    "added_this_week": 0,
-    "allowed_this_run": 2,
-    "days_since_last_promotion": 7
+    "added_this_week": 2,
+    "allowed_this_run": 0,
+    "days_since_last_promotion": 1
   },
   "active_subpages_count": 13,
-  "newly_promoted_this_run": [
-    {
-      "slug": "ovhcloud-vs-scaleway-s3",
-      "iso_week": "2026-W51",
-      "promoted_at_utc": "2026-12-14 14:49 UTC",
-      "trigger_query": "ovhcloud pricing vps",
-      "trigger_score": 700,
-      "trigger_source": "google_us_autocomplete",
-      "live_providers_verified": 5
-    },
-    {
-      "slug": "wasabi-vs-cloudflare-r2",
-      "iso_week": "2026-W51",
-      "promoted_at_utc": "2026-12-14 14:49 UTC",
-      "trigger_query": "wasabi vs fake wasabi",
-      "trigger_score": 601,
-      "trigger_source": "google_us_autocomplete",
-      "live_providers_verified": 5
-    }
-  ],
+  "newly_promoted_this_run": [],
   "top_live_queries": [
     {
       "query": "backblaze b2 vs cloudflare r2",
