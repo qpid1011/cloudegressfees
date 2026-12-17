@@ -1,7 +1,7 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-16 21:21 UTC",
+  "updated_at_utc": "2026-12-17 06:29 UTC",
   "iso_week": "2026-W51",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
@@ -18,17 +18,11 @@
     "weekly_cap": 2,
     "added_this_week": 2,
     "allowed_this_run": 0,
-    "days_since_last_promotion": 2
+    "days_since_last_promotion": 3
   },
   "active_subpages_count": 13,
   "newly_promoted_this_run": [],
   "top_live_queries": [
-    {
-      "query": "cloudflare r2 vs aws s3",
-      "score": 1252,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 vs"
-    },
     {
       "query": "backblaze b2 vs cloudflare r2",
       "score": 1251,
@@ -36,7 +30,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs backblaze b2",
+      "query": "cloudflare r2 vs aws s3",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -78,7 +72,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs s3",
+      "query": "cloudflare r2 vs backblaze b2",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -88,6 +82,12 @@
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "digitalocean spaces"
+    },
+    {
+      "query": "cloudflare r2 vs s3",
+      "score": 1050,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 vs"
     },
     {
       "query": "azure egress charges",
