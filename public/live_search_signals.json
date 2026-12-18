@@ -1,12 +1,12 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-18 13:16 UTC",
+  "updated_at_utc": "2026-12-18 22:23 UTC",
   "iso_week": "2026-W51",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
-  "total_signals_collected": 191,
-  "commercial_signals_verified": 145,
+  "total_signals_collected": 190,
+  "commercial_signals_verified": 146,
   "candidate_pool_total": 16,
   "candidate_pool_ready": 10,
   "adaptive_gate": {
@@ -23,6 +23,12 @@
   "active_subpages_count": 13,
   "newly_promoted_this_run": [],
   "top_live_queries": [
+    {
+      "query": "cloudflare r2 vs s3",
+      "score": 1252,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 vs"
+    },
     {
       "query": "backblaze b2 vs cloudflare r2",
       "score": 1251,
@@ -84,12 +90,6 @@
       "seed": "digitalocean spaces"
     },
     {
-      "query": "cloudflare r2 vs s3",
-      "score": 950,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 vs"
-    },
-    {
       "query": "backblaze b2 vs s3",
       "score": 900,
       "source": "google_us_autocomplete",
@@ -106,6 +106,12 @@
       "score": 850,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "ovhcloud pricing",
+      "score": 850,
+      "source": "google_us_autocomplete",
+      "seed": "ovhcloud"
     },
     {
       "query": "gcp egress cost calculator",
@@ -196,12 +202,6 @@
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "hetzner pricing"
-    },
-    {
-      "query": "cloudflare r2 pricing per tb",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 pricing"
     }
   ]
 }
