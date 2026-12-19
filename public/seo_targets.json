@@ -819,12 +819,6 @@
       "seed": "cloudflare r2 vs"
     },
     {
-      "query": "storj pricing calculator",
-      "score": 601,
-      "source": "google_us_autocomplete",
-      "seed": "storj pricing"
-    },
-    {
       "query": "digitalocean spaces vs s3 pricing",
       "score": 601,
       "source": "google_us_autocomplete",
@@ -847,6 +841,12 @@
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "hetzner pricing"
+    },
+    {
+      "query": "cloudflare r2 pricing per tb",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 pricing"
     }
   ],
   "queries_by_slug": {
