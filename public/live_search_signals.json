@@ -1,47 +1,34 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-21 06:11 UTC",
+  "updated_at_utc": "2026-12-21 16:04 UTC",
   "iso_week": "2026-W52",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
-  "total_signals_collected": 192,
-  "commercial_signals_verified": 147,
+  "total_signals_collected": 189,
+  "commercial_signals_verified": 144,
   "candidate_pool_total": 16,
   "candidate_pool_ready": 8,
   "adaptive_gate": {
     "gate_state": "GREEN_EXPAND",
     "sensor_mode": "baseline_pacer",
     "indexed_count": 12,
-    "sitemap_urls_checked": 14,
-    "indexed_ratio": 0.857,
+    "sitemap_urls_checked": 16,
+    "indexed_ratio": 0.75,
     "weekly_cap": 2,
-    "added_this_week": 0,
-    "allowed_this_run": 2,
-    "days_since_last_promotion": 7
+    "added_this_week": 2,
+    "allowed_this_run": 0,
+    "days_since_last_promotion": 0
   },
   "active_subpages_count": 15,
-  "newly_promoted_this_run": [
-    {
-      "slug": "storj-vs-aws-s3-pricing",
-      "iso_week": "2026-W52",
-      "promoted_at_utc": "2026-12-21 06:11 UTC",
-      "trigger_query": "storj pricing",
-      "trigger_score": 780,
-      "trigger_source": "bing_us_autocomplete",
-      "live_providers_verified": 5
-    },
-    {
-      "slug": "akamai-linode-vs-aws-s3",
-      "iso_week": "2026-W52",
-      "promoted_at_utc": "2026-12-21 06:11 UTC",
-      "trigger_query": "linode pricing calculator",
-      "trigger_score": 601,
-      "trigger_source": "google_us_autocomplete",
-      "live_providers_verified": 5
-    }
-  ],
+  "newly_promoted_this_run": [],
   "top_live_queries": [
+    {
+      "query": "cloudflare r2 vs aws s3",
+      "score": 1252,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 vs"
+    },
     {
       "query": "backblaze b2 vs cloudflare r2",
       "score": 1251,
@@ -49,7 +36,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs aws s3",
+      "query": "cloudflare r2 vs backblaze b2",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -91,7 +78,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs backblaze b2",
+      "query": "cloudflare r2 vs s3",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -101,12 +88,6 @@
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "digitalocean spaces"
-    },
-    {
-      "query": "cloudflare r2 vs s3",
-      "score": 950,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 vs"
     },
     {
       "query": "backblaze b2 vs s3",
@@ -127,34 +108,22 @@
       "seed": "azure egress"
     },
     {
-      "query": "storj pricing",
-      "score": 780,
-      "source": "bing_us_autocomplete",
-      "seed": "storj pricing"
-    },
-    {
       "query": "gcp egress cost calculator",
       "score": 750,
       "source": "google_us_autocomplete",
       "seed": "gcp egress"
     },
     {
-      "query": "storj price cad",
-      "score": 740,
-      "source": "bing_us_autocomplete",
-      "seed": "storj pricing"
-    },
-    {
-      "query": "storj price prediction",
-      "score": 700,
-      "source": "bing_us_autocomplete",
-      "seed": "storj pricing"
-    },
-    {
       "query": "azure egress pricing",
       "score": 650,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "cloudflare r2 vs aws s3 pricing",
+      "score": 650,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 vs"
     },
     {
       "query": "cloud egress pricing comparison",
@@ -199,7 +168,7 @@
       "seed": "wasabi vs"
     },
     {
-      "query": "cloudflare r2 vs aws s3 pricing",
+      "query": "cloudflare r2 vs google cloud storage",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -221,6 +190,18 @@
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "backblaze b2 pricing"
+    },
+    {
+      "query": "wasabi pricing calculator",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "wasabi pricing"
+    },
+    {
+      "query": "hetzner pricing vps",
+      "score": 601,
+      "source": "google_us_autocomplete",
+      "seed": "hetzner pricing"
     }
   ]
 }
