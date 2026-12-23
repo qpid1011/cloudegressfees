@@ -845,16 +845,16 @@
       "seed": "digitalocean spaces"
     },
     {
+      "query": "azure egress charges",
+      "score": 900,
+      "source": "google_us_autocomplete",
+      "seed": "azure egress"
+    },
+    {
       "query": "backblaze b2 vs s3",
       "score": 900,
       "source": "google_us_autocomplete",
       "seed": "backblaze b2 vs"
-    },
-    {
-      "query": "azure egress charges",
-      "score": 851,
-      "source": "google_us_autocomplete",
-      "seed": "azure egress"
     },
     {
       "query": "aws s3 egress cost calculator",
@@ -869,14 +869,14 @@
       "seed": "azure egress"
     },
     {
-      "query": "gcp egress cost calculator",
-      "score": 750,
+      "query": "wasabi pricing per tb",
+      "score": 700,
       "source": "google_us_autocomplete",
-      "seed": "gcp egress"
+      "seed": "wasabi pricing"
     },
     {
       "query": "cloudflare r2 vs aws s3 pricing",
-      "score": 650,
+      "score": 602,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
     },
@@ -905,7 +905,7 @@
       "seed": "aws s3 egress"
     },
     {
-      "query": "gcp egress",
+      "query": "gcp egress cost calculator",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "gcp egress"
@@ -974,7 +974,7 @@
       "cloudflare r2 vs backblaze b2",
       "gcp egress pricing",
       "cloudflare r2 vs s3",
-      "gcp egress cost calculator"
+      "cloudflare r2 vs aws s3 pricing"
     ],
     "cloudflare-r2-vs-aws-s3": [
       "cloudflare r2 vs aws s3",
