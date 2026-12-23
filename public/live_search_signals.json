@@ -1,7 +1,7 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-22 23:29 UTC",
+  "updated_at_utc": "2026-12-23 06:28 UTC",
   "iso_week": "2026-W52",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
@@ -18,11 +18,17 @@
     "weekly_cap": 2,
     "added_this_week": 2,
     "allowed_this_run": 0,
-    "days_since_last_promotion": 1
+    "days_since_last_promotion": 2
   },
   "active_subpages_count": 15,
   "newly_promoted_this_run": [],
   "top_live_queries": [
+    {
+      "query": "cloudflare r2 vs aws s3",
+      "score": 1252,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 vs"
+    },
     {
       "query": "backblaze b2 vs cloudflare r2",
       "score": 1251,
@@ -30,7 +36,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs aws s3",
+      "query": "cloudflare r2 vs backblaze b2",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -72,7 +78,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs backblaze b2",
+      "query": "cloudflare r2 vs s3",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -82,12 +88,6 @@
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "digitalocean spaces"
-    },
-    {
-      "query": "cloudflare r2 vs s3",
-      "score": 1200,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 vs"
     },
     {
       "query": "backblaze b2 vs s3",
@@ -100,6 +100,12 @@
       "score": 851,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "aws s3 egress cost calculator",
+      "score": 850,
+      "source": "google_us_autocomplete",
+      "seed": "aws s3 egress"
     },
     {
       "query": "azure egress cost calculator",
@@ -120,12 +126,6 @@
       "seed": "cloudflare r2 vs"
     },
     {
-      "query": "azure egress pricing",
-      "score": 602,
-      "source": "google_us_autocomplete",
-      "seed": "azure egress"
-    },
-    {
       "query": "cloud egress pricing comparison",
       "score": 601,
       "source": "google_us_autocomplete",
@@ -144,7 +144,7 @@
       "seed": "zero egress"
     },
     {
-      "query": "aws s3 egress cost calculator",
+      "query": "aws s3 egress",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "aws s3 egress"
@@ -156,7 +156,7 @@
       "seed": "gcp egress"
     },
     {
-      "query": "azure egress ip",
+      "query": "azure egress pricing",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "azure egress"

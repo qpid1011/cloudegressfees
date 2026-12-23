@@ -2,7 +2,7 @@
   "version": "5.5",
   "site": "CloudEgressFees.com",
   "host": "cloudegressfees.com",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "anti_spam_guardrails": {
     "max_new_pages_per_week": 2,
     "max_total_pages": 30,
@@ -779,13 +779,19 @@
   ],
   "observed_gsc_queries": [
     {
+      "query": "cloudflare r2 vs aws s3",
+      "score": 1252,
+      "source": "google_us_autocomplete",
+      "seed": "cloudflare r2 vs"
+    },
+    {
       "query": "backblaze b2 vs cloudflare r2",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs aws s3",
+      "query": "cloudflare r2 vs backblaze b2",
       "score": 1251,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -827,7 +833,7 @@
       "seed": "backblaze b2 vs"
     },
     {
-      "query": "cloudflare r2 vs backblaze b2",
+      "query": "cloudflare r2 vs s3",
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "cloudflare r2 vs"
@@ -837,12 +843,6 @@
       "score": 1250,
       "source": "google_us_autocomplete",
       "seed": "digitalocean spaces"
-    },
-    {
-      "query": "cloudflare r2 vs s3",
-      "score": 1200,
-      "source": "google_us_autocomplete",
-      "seed": "cloudflare r2 vs"
     },
     {
       "query": "backblaze b2 vs s3",
@@ -855,6 +855,12 @@
       "score": 851,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "aws s3 egress cost calculator",
+      "score": 850,
+      "source": "google_us_autocomplete",
+      "seed": "aws s3 egress"
     },
     {
       "query": "azure egress cost calculator",
@@ -875,12 +881,6 @@
       "seed": "cloudflare r2 vs"
     },
     {
-      "query": "azure egress pricing",
-      "score": 602,
-      "source": "google_us_autocomplete",
-      "seed": "azure egress"
-    },
-    {
       "query": "cloud egress pricing comparison",
       "score": 601,
       "source": "google_us_autocomplete",
@@ -899,7 +899,7 @@
       "seed": "zero egress"
     },
     {
-      "query": "aws s3 egress cost calculator",
+      "query": "aws s3 egress",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "aws s3 egress"
@@ -911,7 +911,7 @@
       "seed": "gcp egress"
     },
     {
-      "query": "azure egress ip",
+      "query": "azure egress pricing",
       "score": 601,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
@@ -961,34 +961,34 @@
   ],
   "queries_by_slug": {
     "zero-egress-cloud-storage": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
       "zero egress fees",
       "backblaze b2 vs wasabi",
-      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "data-egress-costs": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
-      "gcp egress pricing",
+      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
+      "gcp egress pricing",
       "cloudflare r2 vs s3",
       "gcp egress cost calculator"
     ],
     "cloudflare-r2-vs-aws-s3": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
       "aws s3 egress cost",
       "backblaze b2 vs wasabi",
-      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "wasabi-vs-backblaze-b2": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
-      "backblaze b2 vs wasabi",
+      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
+      "backblaze b2 vs wasabi",
       "cloudflare r2 vs s3",
       "backblaze b2 vs s3"
     ],
@@ -1001,51 +1001,51 @@
       "hetzner object storage vs aws s3"
     ],
     "aws-vs-gcp-vs-azure-egress": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
       "aws s3 egress cost",
       "gcp egress pricing",
-      "azure egress cost",
-      "backblaze b2 vs wasabi"
+      "azure egress cost"
     ],
     "cdn-bandwidth-pricing": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3",
       "cloudflare r2 vs aws s3 pricing",
       "cdn pricing cloudflare"
     ],
     "gcp-egress-vs-cloudflare-r2": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
       "gcp egress pricing",
       "backblaze b2 vs wasabi",
-      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "azure-blob-egress-calculator": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
       "azure egress cost",
       "backblaze b2 vs wasabi",
-      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "backblaze-b2-vs-cloudflare-r2": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
-      "backblaze b2 vs wasabi",
+      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
+      "backblaze b2 vs wasabi",
       "cloudflare r2 vs s3",
       "backblaze b2 vs s3"
     ],
     "digitalocean-spaces-vs-s3": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
-      "digitalocean spaces pricing",
       "cloudflare r2 vs s3",
+      "digitalocean spaces pricing",
       "cloudflare r2 vs aws s3 pricing"
     ],
     "ovhcloud-vs-scaleway-s3": [
@@ -1057,28 +1057,28 @@
       "hetzner object storage vs aws s3"
     ],
     "wasabi-vs-cloudflare-r2": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
-      "backblaze b2 vs wasabi",
+      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
+      "backblaze b2 vs wasabi",
       "cloudflare r2 vs s3",
       "backblaze b2 vs s3"
     ],
     "storj-vs-aws-s3-pricing": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
+      "backblaze b2 vs cloudflare r2",
+      "cloudflare r2 vs backblaze b2",
       "aws s3 egress cost",
       "backblaze b2 vs wasabi",
-      "cloudflare r2 vs backblaze b2",
       "cloudflare r2 vs s3"
     ],
     "akamai-linode-vs-aws-s3": [
-      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs aws s3",
-      "aws s3 egress cost",
+      "backblaze b2 vs cloudflare r2",
       "cloudflare r2 vs backblaze b2",
-      "digitalocean spaces pricing",
-      "cloudflare r2 vs s3"
+      "aws s3 egress cost",
+      "cloudflare r2 vs s3",
+      "digitalocean spaces pricing"
     ]
   }
 }
