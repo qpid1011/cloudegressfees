@@ -962,7 +962,7 @@
     },
     {
       "query": "aws s3 egress cost calculator",
-      "score": 950,
+      "score": 900,
       "source": "google_us_autocomplete",
       "seed": "aws s3 egress"
     },
@@ -971,6 +971,12 @@
       "score": 850,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "wasabi pricing per tb",
+      "score": 850,
+      "source": "google_us_autocomplete",
+      "seed": "wasabi pricing"
     },
     {
       "query": "azure egress cost calculator",
@@ -983,12 +989,6 @@
       "score": 750,
       "source": "google_us_autocomplete",
       "seed": "gcp egress"
-    },
-    {
-      "query": "wasabi pricing per tb",
-      "score": 700,
-      "source": "google_us_autocomplete",
-      "seed": "wasabi pricing"
     },
     {
       "query": "cloudflare r2 vs aws s3 pricing",

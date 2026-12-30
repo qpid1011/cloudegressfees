@@ -1,7 +1,7 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2026-12-30 07:08 UTC",
+  "updated_at_utc": "2026-12-30 19:51 UTC",
   "iso_week": "2026-W53",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
@@ -97,7 +97,7 @@
     },
     {
       "query": "aws s3 egress cost calculator",
-      "score": 950,
+      "score": 900,
       "source": "google_us_autocomplete",
       "seed": "aws s3 egress"
     },
@@ -106,6 +106,12 @@
       "score": 850,
       "source": "google_us_autocomplete",
       "seed": "azure egress"
+    },
+    {
+      "query": "wasabi pricing per tb",
+      "score": 850,
+      "source": "google_us_autocomplete",
+      "seed": "wasabi pricing"
     },
     {
       "query": "azure egress cost calculator",
@@ -118,12 +124,6 @@
       "score": 750,
       "source": "google_us_autocomplete",
       "seed": "gcp egress"
-    },
-    {
-      "query": "wasabi pricing per tb",
-      "score": 700,
-      "source": "google_us_autocomplete",
-      "seed": "wasabi pricing"
     },
     {
       "query": "cloudflare r2 vs aws s3 pricing",
