@@ -1,7 +1,7 @@
 {
   "version": "5.5",
   "site": "CloudEgressFees.com",
-  "updated_at_utc": "2027-01-01 20:23 UTC",
+  "updated_at_utc": "2027-01-02 06:59 UTC",
   "iso_week": "2026-W53",
   "gsc_auth_mode": "unconfigured",
   "seeds_polled": 28,
@@ -18,7 +18,7 @@
     "weekly_cap": 2,
     "added_this_week": 2,
     "allowed_this_run": 0,
-    "days_since_last_promotion": 4
+    "days_since_last_promotion": 5
   },
   "active_subpages_count": 17,
   "newly_promoted_this_run": [],
